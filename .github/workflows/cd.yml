@@ -1,0 +1,19 @@
+name: CD
+
+on:
+  push:
+    branches:
+      - develop
+      - main
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  cd:
+    uses: 5ync-shoploc/shoploc-ci-cd/.github/workflows/docker-cd.yml@develop
+    with:
+      service: api-gateway
+    secrets:
+      GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
