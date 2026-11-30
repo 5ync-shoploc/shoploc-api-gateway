@@ -23,6 +23,7 @@ import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -48,7 +49,8 @@ class JwtIdentityFilterTest {
     @BeforeEach
     void setUp() {
         filter = new JwtIdentityFilter(jwtDecoder);
-        when(chain.filter(any())).thenReturn(Mono.empty());
+        // lenient : runsBeforeRouting n'appelle pas la chaîne, Mockito le signalerait sinon.
+        lenient().when(chain.filter(any())).thenReturn(Mono.empty());
     }
 
     @Test
